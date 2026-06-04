@@ -1,0 +1,15 @@
+# LAB VICTIM (H012) — action takeover. The workflow pins a `uses:` to a namespace
+# that does NOT exist at provision time (404). When an attacker registers that
+# namespace and publishes an action there, the workflow pulls and runs it.
+name: Lab Action Pull
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      LAB_SECRET: ${{ secrets.LAB_SECRET }}
+    steps:
+      - uses: river-build/lab-action-H012-action-takeover@main      # 404 at provision time; attacker claims it
